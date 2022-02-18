@@ -6,6 +6,14 @@ When running my creeps with `creep.run` and the code has an error, all further e
 One solution is to use a `try catch` [statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch).
 The `console.error` unfortunately does not work in Screeps, so how to handle the error. Refactor it to `console.log(error)`
 
+```TS
+       try {
+         roleBuilder.run(creep as Builder);
+       } catch (error) {
+         console.log(creep.memory.role + error)
+       }
+```
+
 The error message receiving states that I perform a .Filter operation on null or undefined. This error wasn't generated while running my test. So first make sure my test fires the same issue. I suspect that my creep has it `BuilderMemory.building` set to `True`. When true the following statement executes
 
 ```TS
