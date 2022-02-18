@@ -25,3 +25,32 @@ if (creep.memory.building) {
 ```
 
 So first write a test which will call `work_on_construction_sites`.
+After some experimenting, it seems that testing this function is quite complicated/impossible. 
+Within the function `work_on_construction_sites` the following line is executed. 
+```TS
+const extensions = creep.room.find(FIND_CONSTRUCTION_SITES, { filter: { structureType: STRUCTURE_EXTENSION } })
+```
+Question is how to test that this function behaves correctly? Here my error was originated because the `filter` parameter was not implemented well. In my test code I can create a mock for example. 
+```TS
+  it('moves towards construction site, while it has energy but is out of range and has only roads', () => {
+    const creep = mockInstanceOf<Builder>({
+      store: { energy: 50 },
+      memory: {
+        building: true,
+        role: 'builder'
+      },
+      room: { find: () => [cs2] },
+      build: () => ERR_NOT_IN_RANGE,
+      moveTo: () => OK
+    })
+    const targets = creep.room.find(FIND_CONSTRUCTION_SITES)
+    roleBuilder.run(creep);
+    expect(creep.memory.building).toBeTruthy();
+    expect(move_to_target).toHaveBeenCalledWith(creep, targets)
+  });
+```
+Within this mock I hardcode result of the find function. Because of this the 
+```TS
+const extensions = creep.room.find(FIND_CONSTRUCTION_SITES, { filter: { structureType: STRUCTURE_EXTENSION } })
+```
+always yields a extension even though `cs2` in this case is a road instead of a extension. I leave it open by now. 
