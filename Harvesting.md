@@ -1,5 +1,15 @@
 # Static harvesting
 My harvesters keep blocking my other Screeps from working on energy sources. A common solution to harvesting energy is by implementing [Static harvesting](https://wiki.screepspl.us/index.php/Static_Harvesting).
 # Hauler/Koerier
+In order to withdraw from harvesters, we need the Koerier to find the closest harvester with energy. 
+```TS
+const harvesters = creep.room.find(FIND_MY_CREEPS, { filter: { Memory: { role: 'harvester' } } })
+```
+And then move to the harvester.
+```TS
+creep.moveTo(harvesters[0], { visualizePathStyle: { stroke: '#95e0e8' } })
+```
+Only source creep can transfer its energy. So when a koerier is near, it should transfer its energy. 
+
 
  
