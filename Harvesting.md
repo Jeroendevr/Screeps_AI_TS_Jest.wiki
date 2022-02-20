@@ -16,6 +16,7 @@ The [.findInRange](https://docs.screeps.com/api/#RoomPosition.findInRange) would
 ```TS
 const nearbyKoerier = creep.pos.findInRange(FIND_MY_CREEPS, 1, { filter: { Memory: roleKoerier } })
 ```
+Both my Koerier and harvester use the same method `transferEnergy`. Using JS prototyping we can create this method on creep itself, removing duplicate code. 
 
 
  
