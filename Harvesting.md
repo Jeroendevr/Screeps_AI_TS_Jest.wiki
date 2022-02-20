@@ -10,6 +10,7 @@ And then move to the harvester.
 creep.moveTo(harvesters[0], { visualizePathStyle: { stroke: '#95e0e8' } })
 ```
 Only source creep can transfer its energy. So when a koerier is near, it should transfer its energy. 
+Let us make a function to search for nearby koeriers. The [.lookForAtArea](https://docs.screeps.com/api/#Room.lookForAtArea) seems useful here. But this returns us an object or array containing the creep if we provide "creep" as a `LOOK_` constant. 
 
 
  
