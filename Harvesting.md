@@ -13,6 +13,9 @@ Only source creep can transfer its energy. So when a koerier is near, it should 
 Let us make a function to search for nearby koeriers. 
 The [.lookForAtArea](https://docs.screeps.com/api/#Room.lookForAtArea) seems useful here. But this returns us an object or array containing the creep if we provide "creep" as a `LOOK_` constant. Which would take some code to restructure. 
 The [.findInRange](https://docs.screeps.com/api/#RoomPosition.findInRange) would probably a much better solution. 
+```TS
+const nearbyKoerier = creep.pos.findInRange(FIND_MY_CREEPS, 1, { filter: { Memory: roleKoerier } })
+```
 
 
  
